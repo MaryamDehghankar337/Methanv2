@@ -703,7 +703,7 @@ def create_map(aoi, search_center=None, search_zoom=11):
         ).add_to(fmap)
 
     Draw(
-        export=True,
+        export=False,
         draw_options={
             "polyline": False,
             "circle": False,
@@ -1011,7 +1011,7 @@ with map_col:
     map_data = st_folium(
         create_map(st.session_state.aoi, search_center=map_center, search_zoom=map_zoom),
         height=385,
-        width=1000,
+        use_container_width=True,
         key="aoi_map",
     )
     if map_data and map_data.get("all_drawings"):
